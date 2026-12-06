@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanvir Hasan | Web Developer & AI Automation</title>
+<meta name="description" content="Tanvir Hasan — Web Developer and AI Automation specialist from Bangladesh. Responsive websites, WordPress development and digital business solutions.">
+<meta name="theme-color" content="#080d17">
+
+<style>
+:root {
+  --bg: #080d17;
+  --card: #101927;
+  --accent: #00d4ff;
+  --text: #f1f5f9;
+  --muted: #a4b2c5;
+  --border: #223247;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: system-ui, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8, 13, 23, .94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 14px;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+section { 
+  padding: 95px 0;
+  scroll-margin-top: 120px;
+}
+
+.hero {
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(
+    ellipse at 80% 40%,
+    #003d503b,
+    transparent 55%
+  );
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 78px);
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin-bottom: 25px;
+}
+
+h1 span, h2 span { color: var(--accent); }
+
+h2 {
+  font-size: clamp(30px, 4vw, 45px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero p, .intro {
+  color: var(--muted);
+  max-width: 680px;
+  font-size: 17px;
+  margin-bottom: 28px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 25px;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  color: var(--accent);
+  font-weight: 700;
+  transition: .25s;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #080d17;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px #00d4ff25;
+}
+
+.profile-card {
+  padding: 35px;
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  background: linear-gradient(145deg, #132335, #0b1220);
+  text-align: center;
+  animation: enter .9s ease both;
+}
+
+.avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--accent);
+  margin-bottom: 20px;
+}
+
+.profile-card h3 { font-size: 24px; }
+.profile-card p { font-size: 14px; margin: 10px 0; }
+
+.available {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 7px 15px;
+  border: 1px solid #22c55e50;
+  border-radius: 30px;
+  color: #4ade80;
+  font-size: 13px;
+}
+
+.section-heading { margin-bottom: 35px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 30px;
+  border-radius: 16px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+}
+
+.card .number {
+  display: block;
+  color: var(--accent);
+  font-family: monospace;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.card p { color: var(--muted); }
+
+.skills {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.skill {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px 22px;
+  transition: .25s;
+}
+
+.skill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.project-art {
+  height: 160px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #10243c, #073d4a);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--accent);
+  font-size: 35px;
+  font-weight: 800;
+  margin-bottom: 23px;
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.contact-box {
+  padding: 55px 30px;
+  text-align: center;
+  background: linear-gradient(135deg, #101927, #092832);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin: 15px auto 30px;
+  max-width: 600px;
+}
+
+.contact-box .buttons { justify-content: center; }
+
+footer {
+  padding: 30px 0;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.hero-content {
+  animation: enter .8s ease both;
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 800px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  nav { padding: 18px 0; }
+  .nav-links { gap: 15px; }
+  section { padding: 65px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container" aria-label="Main navigation">
+    <a href="#home" class="logo">Tanvir<span>.dev</span></a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="eyebrow">Web Developer & AI Automation</div>
+      <h1>Building digital experiences <span>that matter.</span></h1>
+      <p>
+        Hi, I'm Tanvir Hasan Rudro Maruf.
+        I build modern, responsive websites and explore
+        intelligent automation solutions to help businesses
+        establish a stronger digital presence.
+      </p>
+      <div class="buttons">
+        <a class="btn primary" href="#projects">Explore My Work</a>
+        <a class="btn" href="#contact">Let's Talk</a>
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <img class="avatar"
+        src="https://github.com/tanvirwebstudio.png?size=400"
+        alt="Tanvir Hasan profile photo">
+      <h3>Tanvir Hasan</h3>
+      <p>Web Developer | WordPress | AI Automation</p>
+      <p>Bangladesh · MSA Agency</p>
+      <span class="available">● Available for Freelance Projects</span>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="eyebrow">Get to know me</div>
+    <h2>About <span>Me</span></h2>
+    <p class="intro">
+      I'm a web developer based in Bangladesh with a
+      passion for clean design, responsive websites and
+      practical digital solutions. My goal is to help
+      businesses create professional online experiences
+      that are easy to use and maintain.
+    </p>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Modern Design</h3>
+        <p>Clean and professional digital experiences
+        focused on usability.</p>
+      </article>
+      <article class="card">
+        <h3>Responsive Development</h3>
+        <p>Websites designed to work across mobile,
+        tablet and desktop devices.</p>
+      </article>
+      <article class="card">
+        <h3>Continuous Learning</h3>
+        <p>Exploring modern web technologies and
+        AI-powered business solutions.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="eyebrow">What I do</div>
+    <h2 class="section-heading">Professional <span>Services</span></h2>
+
+    <div class="grid">
+      <article class="card">
+        <span class="number">01 /</span>
+        <h3>Web Development</h3>
+        <p>Modern, responsive websites tailored to
+        your business needs and brand identity.</p>
+      </article>
+      <article class="card">
+        <span class="number">02 /</span>
+        <h3>WordPress Development</h3>
+        <p>Business websites, content management
+        and e-commerce solutions.</p>
+      </article>
+      <article class="card">
+        <span class="number">03 /</span>
+        <h3>Website Redesign</h3>
+        <p>Refreshing outdated websites with modern
+        layouts and improved usability.</p>
+      </article>
+      <article class="card">
+        <span class="number">04 /</span>
+        <h3>UI/UX Design</h3>
+        <p>Thoughtful and user-friendly website
+        interfaces.</p>
+      </article>
+      <article class="card">
+        <span class="number">05 /</span>
+        <h3>AI Automation</h3>
+        <p>Exploring intelligent workflows and
+        automation for repetitive business tasks.</p>
+      </article>
+      <article class="card">
+        <span class="number">06 /</span>
+        <h3>Landing Pages</h3>
+        <p>Focused landing pages designed around
+        your services and marketing goals.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="eyebrow">Technology stack</div>
+    <h2>Skills & <span>Tools</span></h2>
+
+    <div class="skills">
+      <span class="skill">HTML5</span>
+      <span class="skill">CSS3</span>
+      <span class="skill">JavaScript</span>
+      <span class="skill">WordPress</span>
+      <span class="skill">Figma</span>
+      <span class="skill">Git</span>
+      <span class="skill">GitHub</span>
+      <span class="skill">VS Code</span>
+      <span class="skill">Responsive Design</span>
+      <span class="skill">AI Automation</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="eyebrow">My work</div>
+    <h2>Featured <span>Projects</span></h2>
+    <p class="intro">
+      Explore my development work and follow my
+      latest projects on GitHub.
+    </p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="project-art">PORTFOLIO</div>
+        <h3>Personal Portfolio</h3>
+        <p>A responsive personal website built
+        with HTML, CSS and JavaScript.</p>
+        <a class="project-link"
+          href="https://github.com/tanvirwebstudio/personal-portfolio">
+          View Source Code &rarr;
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="project-art">GITHUB</div>
+        <h3>Developer Profile</h3>
+        <p>My professional GitHub profile,
+        technical interests and developer activity.</p>
+        <a class="project-link"
+          href="https://github.com/tanvirwebstudio/tanvirwebstudio">
+          View Repository &rarr;
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="project-art">MORE</div>
+        <h3>Latest Development Work</h3>
+        <p>Follow my GitHub repositories for
+        upcoming projects and experiments.</p>
+        <a class="project-link"
+          href="https://github.com/tanvirwebstudio?tab=repositories">
+          Explore Repositories &rarr;
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <div class="eyebrow">Available for work</div>
+      <h2>Let's build something <span>great.</span></h2>
+      <p>
+        Have a website or digital project in mind?
+        Let's discuss your business goals and explore
+        how I can help.
+      </p>
+
+      <div class="buttons">
+        <a class="btn primary"
+          href="https://www.linkedin.com/in/md-tanvir-hasan-56801a265/">
+          LinkedIn
+        </a>
+        <a class="btn"
+          href="https://www.fiverr.com/tanvirwebstudio">
+          Fiverr
+        </a>
+        <a class="btn"
+          href="https://www.freelancer.com/u/mdtanvirhasan111">
+          Freelancer
+        </a>
+        <a class="btn"
+          href="https://www.instagram.com/thr_maruf/">
+          Instagram
+        </a>
+        <a class="btn"
+          href="https://github.com/tanvirwebstudio">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    &copy; <span id="year">2026</span> Tanvir Hasan.
+    All rights reserved.
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
